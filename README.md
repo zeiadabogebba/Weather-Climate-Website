@@ -1,69 +1,62 @@
 # Climate Shift
 
-Climate Shift is a multi-page educational website about drastic climate changes. It explains the causes, impacts, and solutions of climate change, and includes a live weather search tool powered by a public weather API.
+A five-page site about climate change, with a live weather search.
 
-## Project Features
+## Overview
 
-- Multi-page static website built with HTML, CSS, and JavaScript
-- Dynamic navigation bar that highlights the current page
-- Responsive design for desktop, tablet, and mobile screens
-- Light mode and dark mode theme toggle
-- Scroll animations and hover effects throughout the site
-- Live weather search for any city or location
-- Real-time location suggestions while typing
-- Celsius and Fahrenheit temperature toggle
-- Modern visual design with climate-inspired textures and animated interface details
+Climate Shift explains the causes, impacts and solutions of climate change across five pages, and ends with a weather tool that looks up any city. It was my final project for PathLine Training Academy's Web Development Level 2 course, which covered multi-page sites and working with real APIs.
 
-## Pages
+All five pages share one script that builds the navigation bar, highlights the current page, remembers the light or dark theme, and runs the scroll animations. The weather page calls the Open-Meteo APIs, which need no API key.
 
-- `index.html` - Home page and overview
-- `causes.html` - Main causes of climate change
-- `impacts.html` - Effects and risks of climate change
-- `solutions.html` - Practical climate solutions
-- `weather.html` - Live weather search tool
+## Technical deep dive
 
-## Technologies Used
+**Autocomplete that doesn't flood the API.** Typing in the weather search waits 250 ms after the last keystroke before asking the Open-Meteo Geocoding API for up to six matching places. Each new keystroke aborts the previous request with an `AbortController`, so a slow old response can never overwrite a newer one. Nothing is sent until the query is at least two characters long.
 
-- HTML
-- CSS
-- JavaScript
-- Open-Meteo Geocoding API
-- Open-Meteo Forecast API
-- Google Fonts
+**One forecast call per search.** Picking a suggestion, or pressing search without one, takes that place's coordinates to the Forecast API in a single request for current temperature, humidity, wind and weather code, plus a three-day high/low forecast in the place's own time zone.
 
-## Weather API
+**One script for five pages.** `script.js` builds the navigation bar, works out the current page from the URL to highlight it, and applies the saved theme, so none of that is repeated in the HTML files.
 
-This project uses Open-Meteo public APIs:
+**Animations that respect the user.** Sections fade in through an `IntersectionObserver` with a small staggered delay. If the browser asks for reduced motion, or has no `IntersectionObserver`, everything is shown immediately instead.
 
-- Geocoding API for live location suggestions
-- Forecast API for current weather and short forecast data
+## Features
 
-No API key is required.
+- Five pages: Home, Causes, Impacts, Solutions, Weather
+- Navigation bar that highlights the current page
+- Light and dark theme saved in `localStorage`
+- Live city suggestions while typing
+- Current weather and a three-day forecast
+- Celsius and Fahrenheit switch, also remembered
+- Scroll progress bar and reveal animations
+- Responsive layout for desktop, tablet and mobile
 
-## Folder Structure
+## Tech
 
-```text
-WebDevLevel2/
-  index.html
-  causes.html
-  impacts.html
-  solutions.html
-  weather.html
-  styles.css
-  script.js
-  README.md
+HTML5 · CSS3 · JavaScript (ES6+) · Open-Meteo Geocoding API · Open-Meteo Forecast API · Google Fonts
+
+## At a glance
+
+- 5 pages
+- 2 live weather APIs, no key needed
+- 2 themes
+
+## How to run
+
+Open `index.html` in a browser, or serve the folder locally:
+
+```bash
+npx serve .
 ```
 
-## Main JavaScript Features
+## Repo contents
 
-- Builds the navigation bar dynamically
-- Detects and highlights the active page
-- Saves the selected theme in local storage
-- Fetches live city suggestions from Open-Meteo
-- Fetches current weather and forecast data
-- Converts temperatures between Celsius and Fahrenheit
-- Adds scroll progress and reveal animations
+- `index.html`, `causes.html`, `impacts.html`, `solutions.html`, `weather.html`: the five pages
+- `styles.css`: all styles, including both themes
+- `script.js`: navigation, theme, animations and the weather search
 
 ## Credits
 
-Weather data is provided by [Open-Meteo](https://open-meteo.com/).
+Weather data from [Open-Meteo](https://open-meteo.com/). Images from [Unsplash](https://unsplash.com/).
+
+---
+
+Part of [Zeiad Abogebba's portfolio](https://github.com/zeiadabogebba). The full write-up is on the portfolio site.
